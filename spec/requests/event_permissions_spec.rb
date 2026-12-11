@@ -30,10 +30,49 @@ RSpec.describe 'Event permissions', type: :request do
     expect(event.reload.title).not_to eq('Changed')
   end
 
-  it 'does not allow a non-creator to cancel an event' do
+  it 'does not allow a member to cancel another member’s event' do
     patch cancel_workspace_event_path(workspace, event)
 
     expect(response).to redirect_to(workspace_event_path(workspace, event))
+    expect(flash[:alert]).to eq('Only the event creator can do that.')
+    expect(event.reload.cancelled).to be(false)
+  end
+
+  it 'allows the workspace owner to edit a member’s event' do
+    sign_out member
+    sign_in workspace.owner
+
+    patch workspace_event_path(workspace, event), params: { event: { title: 'Updated by owner' } }
+
+    expect(response).to redirect_to(workspace_event_path(workspace, event))
+    expect(event.reload.title).to eq('Updated by owner')
+  end
+
+  it 'allows the workspace owner to cancel a member’s event' do
+    sign_out member
+    sign_in workspace.owner
+
+    patch cancel_workspace_event_path(workspace, event)
+
+    expect(response).to redirect_to(workspace_event_path(workspace, event))
+    expect(flash[:notice]).to eq('Event cancelled.')
+    expect(event.reload.cancelled).to be(true)
+  end
+
+  it 'returns not found when another workspace owner attempts to cancel the event' do
+    other_workspace = FactoryBot.create(:workspace)
+    FactoryBot.create(
+      :membership,
+      user: other_workspace.owner,
+      workspace: other_workspace,
+      role: 'owner'
+    )
+    sign_out member
+    sign_in other_workspace.owner
+
+    patch cancel_workspace_event_path(workspace, event)
+
+    expect(response).to have_http_status(:not_found)
     expect(event.reload.cancelled).to be(false)
   end
 

@@ -1,7 +1,8 @@
 class EventsController < ApplicationController
   before_action :set_workspace
   before_action :set_event, only: [:show, :edit, :update, :destroy, :cancel]
-  before_action :authorize_event_creator!, only: [:edit, :update, :destroy, :cancel]
+  before_action :authorize_event_editor!, only: [:edit, :update, :cancel]
+  before_action :authorize_event_creator!, only: :destroy
 
   def index
     events = @workspace.events
@@ -62,6 +63,12 @@ class EventsController < ApplicationController
 
   def set_event
     @event = @workspace.events.find(params[:id])
+  end
+
+  def authorize_event_editor!
+    return if current_user.owner_of?(@workspace) || @event.creator_id == current_user.id
+
+    redirect_to workspace_event_path(@workspace, @event), alert: "Only the event creator can do that."
   end
 
   def event_params

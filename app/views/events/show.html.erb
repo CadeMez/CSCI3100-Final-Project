@@ -4,13 +4,15 @@
 <p><%= l(@event.starts_at, format: :long) %> – <%= l(@event.ends_at, format: :long) %></p>
 <% if @event.cancelled? %><p><span class="status-badge status-cancelled"><strong>Cancelled</strong></span></p><% end %>
 
-<% if @event.creator_id == current_user.id %>
+<% if @event.creator_id == current_user.id || current_user.owner_of?(@workspace) %>
   <p>
     <%= link_to "Edit event", edit_workspace_event_path(@workspace, @event) %>
     <% unless @event.cancelled? %>
       <%= button_to "Cancel event", cancel_workspace_event_path(@workspace, @event), method: :patch %>
     <% end %>
-    <%= button_to "Delete event", workspace_event_path(@workspace, @event), method: :delete %>
+    <% if @event.creator_id == current_user.id %>
+      <%= button_to "Delete event", workspace_event_path(@workspace, @event), method: :delete %>
+    <% end %>
   </p>
 <% end %>
 

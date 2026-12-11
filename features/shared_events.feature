@@ -14,6 +14,13 @@ Feature: Shared events
     When I visit the dashboard
     Then I should see "Club practice"
 
+  Scenario: The workspace owner can cancel a member's event
+    Given I am signed in as a member of "CUHK Chess Club"
+    When I create an event called "Member meetup" with future dates
+    And I am signed in as the owner of "CUHK Chess Club"
+    And I cancel the event "Member meetup"
+    Then I should see "Event cancelled."
+
   Scenario: Reject an event whose end is before its start
     Given I am signed in as a member of "CUHK Chess Club"
     When I create an event called "Invalid event" with an end time before its start time
