@@ -11,21 +11,21 @@ workspace_data = [
       ["Mei Lin", "First-year student; interested in beginner lessons."],
       ["Daniel Wu", "Enjoys rapid games after afternoon lectures."],
       ["Chloe Lau", "Can help welcome new players at club night."],
-      ["Ethan Ho", "Practicing openings for the inter-college league."],
-      ["Iris Chan", "Prefers email for tournament schedules."],
-      ["Leo Tsang", "Interested in helping set up the next event."]
+      ["Ethan Ho", "Practicing openings for the inter-college league."]
     ],
     follow_up_descriptions: [
       "Share the practice schedule",
       "Confirm tournament pairings",
       "Ask about the chess clock",
-      "Return the borrowed chess set"
+      "Return the borrowed chess set",
+      "Invite players to the endgame workshop",
+      "Check the club room booking"
     ],
     events: [
       ["Chess practice", :upcoming, 3, 17, 0],
       ["Tournament strategy night", :upcoming, 10, 18, 1],
-      ["Past chess meetup", :past, -4, 17, 2],
-      ["Cancelled club social", :cancelled, 7, 18, 0]
+      ["Friday blitz night", :past, -4, 17, 2],
+      ["Club social", :cancelled, 7, 18, 0]
     ]
   },
   {
@@ -33,26 +33,28 @@ workspace_data = [
     owner_email: "owner2@example.com",
     member_emails: %w[hall1@example.com hall2@example.com hall3@example.com],
     contacts: [
-      ["Hall Friend", "Hall floor representative; likes board games."],
+      ["Amelia Grant", "Hall floor representative; likes board games."],
       ["Grace Leung", "Helps coordinate shared kitchen clean-ups."],
       ["Jason Yip", "Usually available for evening study sessions."],
       ["Tina Fong", "Collects suggestions for low-cost hall activities."],
       ["Marcus Ho", "Can help reserve the common room."],
       ["Nora Cheng", "Prefers vegetarian options at group dinners."],
-      ["Oscar Lam", "Interested in joining the hall football team."],
-      ["Renee Wong", "Keeps track of upcoming floor events."]
+      ["Oscar Lam", "Interested in joining the hall football team."]
     ],
     follow_up_descriptions: [
       "Book Sai Kung BBQ pit",
       "Ask about hall formal dinner tickets",
       "Confirm the common room reservation",
-      "Share the floor meeting notes"
+      "Share the floor meeting notes",
+      "Ask about the floor activity fund",
+      "Collect BBQ dietary preferences"
     ],
     events: [
-      ["Hall Friends BBQ", :upcoming, 3, 17, 0],
+      ["Sai Kung BBQ", :upcoming, 3, 17, 0],
       ["High Table Dinner", :upcoming, 11, 18, 1],
-      ["Past hall movie night", :past, -5, 19, 2],
-      ["Cancelled board game evening", :cancelled, 6, 18, 0]
+      ["Hall movie night", :past, -5, 19, 2],
+      ["Board game evening", :cancelled, 6, 18, 0],
+      ["Hall formal dinner", :upcoming, 14, 18, 2]
     ]
   },
   {
@@ -62,24 +64,23 @@ workspace_data = [
     contacts: [
       ["Rowan Pike", "Coxswain; prefers WhatsApp for early starts."],
       ["Ellis Ford", "Novice rower; borrows spare gloves."],
-      ["Tessa Shore", "Keeps the fictional boat-maintenance checklist."],
+      ["Tessa Shore", "Keeps the boat-maintenance checklist."],
       ["Milo Creek", "Available for weekend water-safety practice."],
-      ["Nia Brooks", "Prefers training plans sent the night before."],
-      ["Evan Stone", "Can help carry equipment to the boathouse."],
-      ["Pippa Reed", "Interested in the next inter-college regatta."],
-      ["Luca Banks", "Usually rows in the morning crew."]
+      ["Nia Brooks", "Prefers training plans sent the night before."]
     ],
     follow_up_descriptions: [
       "Return borrowed oar gloves",
       "Check the launch roster",
       "Confirm regatta seat assignments",
-      "Ask about boat maintenance weekend"
+      "Ask about boat maintenance weekend",
+      "Pack the spare life jackets",
+      "Confirm the boathouse key pickup"
     ],
     events: [
       ["Morning erg session", :upcoming, 3, 6, 0],
       ["Regatta prep briefing", :upcoming, 10, 7, 1],
-      ["Past boathouse clean-up", :past, -4, 9, 2],
-      ["Cancelled lakeside social", :cancelled, 7, 16, 0]
+      ["Boathouse clean-up", :past, -4, 9, 2],
+      ["Lakeside social", :cancelled, 7, 16, 0]
     ]
   },
   {
@@ -94,19 +95,22 @@ workspace_data = [
       ["Anya Cole", "Interested in joining the evaluation team."],
       ["Felix Ward", "Usually free after evening tutorials."],
       ["Remy Hart", "Collects ideas for short practice speeches."],
-      ["Sora Miles", "Can help welcome first-time speakers."]
+      ["Sora Miles", "Can help welcome first-time speakers."],
+      ["Inez Shaw", "Enjoys giving thoughtful feedback after speeches."]
     ],
     follow_up_descriptions: [
       "Send Toastmasters speech feedback",
       "Share Table Topics prompts",
       "Prepare the next meeting agenda",
-      "Check the projector booking"
+      "Check the projector booking",
+      "Check the evaluation slips",
+      "Reserve the speech practice room"
     ],
     events: [
-      ["Table Topics night", :upcoming, 4, 18, 0],
+      ["Toastmasters Table Topics", :upcoming, 4, 18, 0],
       ["Speechcraft showcase", :upcoming, 12, 19, 1],
-      ["Past club meeting", :past, -5, 18, 2],
-      ["Cancelled guest speaker evening", :cancelled, 8, 18, 0]
+      ["Club practice meeting", :past, -5, 18, 2],
+      ["Guest speaker evening", :cancelled, 8, 18, 0]
     ]
   },
   {
@@ -119,21 +123,23 @@ workspace_data = [
       ["Chloe Mak", "Interested in planning low-waste events."],
       ["Jasper Fong", "Usually available to set up the common room."],
       ["Ruby Chan", "Keeps a list of student activity suggestions."],
-      ["Ethan Lam", "Can help with the hall notice board."],
-      ["Mia Ho", "Prefers vegetarian options at committee meals."],
-      ["Nolan Kwok", "Interested in organizing a college sports day."]
+      ["Ethan Lam", "Can help with the hall notice board."]
     ],
     follow_up_descriptions: [
       "Book Sai Kung BBQ pit",
       "Ask about hall formal dinner tickets",
       "Confirm the common room setup",
-      "Review the committee notice board"
+      "Review the committee notice board",
+      "Confirm dining hall seating count",
+      "Collect committee volunteer names"
     ],
     events: [
-      ["High Table Dinner", :upcoming, 5, 18, 0],
+      ["Shaw High Table", :upcoming, 5, 18, 0],
       ["Hall committee planning night", :upcoming, 12, 19, 1],
-      ["Past orientation briefing", :past, -6, 17, 2],
-      ["Cancelled common room movie", :cancelled, 8, 19, 0]
+      ["Orientation briefing", :past, -6, 17, 2],
+      ["Common room movie night", :cancelled, 8, 19, 0],
+      ["College service day", :upcoming, 14, 17, 3],
+      ["Volunteer sign-up", :past, -2, 18, 1]
     ]
   },
   {
@@ -154,13 +160,16 @@ workspace_data = [
       "Send mock debate feedback",
       "Share the motion brief",
       "Confirm judge availability",
-      "Book the debate practice room"
+      "Book the debate practice room",
+      "Check the speaking order",
+      "Send adjudication notes"
     ],
     events: [
       ["Mock debate vs Chung Chi", :upcoming, 4, 18, 0],
       ["Adjudication workshop", :upcoming, 11, 17, 1],
-      ["Past motion review", :past, -5, 18, 2],
-      ["Cancelled inter-college debate", :cancelled, 9, 18, 0]
+      ["Motion review", :past, -5, 18, 2],
+      ["Inter-college debate", :cancelled, 9, 18, 0],
+      ["Novice debate clinic", :upcoming, 7, 17, 3]
     ]
   },
   {
@@ -174,14 +183,15 @@ workspace_data = [
       ["Daniel Kim", "Exchange from Seoul; interested in local food tours."],
       ["Ava Chen", "Exchange from Vancouver; can help with orientation."],
       ["Liam Wright", "Exchange from Edinburgh; enjoys board game nights."],
-      ["Maya Ali", "Exchange from Wellington; prefers small group outings."],
-      ["Lucas Green", "Exchange from Dublin; interested in photography walks."]
+      ["Maya Ali", "Exchange from Wellington; prefers small group outings."]
     ],
     follow_up_descriptions: [
       "Ask about the campus welcome walk",
       "Share the exchange student guide",
       "Confirm potluck dietary needs",
-      "Check the Lamma Island hike plans"
+      "Check the Lamma Island hike plans",
+      "Ask about the travel card pickup",
+      "Share weekend transit tips"
     ],
     events: [
       ["Lamma Island hike", :upcoming, 5, 9, 0],
@@ -213,7 +223,7 @@ note_bodies = [
   "Prefers afternoon meetups and asked for the schedule in advance.",
   "Offered to help organize the next event."
 ]
-follow_up_offsets = [3, 11, -2, -8]
+follow_up_offsets = [3, 11, -2, -8, 6, -5]
 invitation_statuses = %w[pending accepted declined]
 now = Time.current
 
@@ -223,6 +233,8 @@ workspace_data.each_with_index do |data, workspace_index|
     new_workspace.owner = owner
   end
   workspace.update!(owner: owner) unless workspace.owner_id == owner.id
+  workspace.contacts.where.not(name: data[:contacts].map(&:first)).destroy_all
+  workspace.events.where.not(title: data[:events].map(&:first)).destroy_all
 
   members = [[owner, "owner"]] + data[:member_emails].map { |email| [users.fetch(email), "member"] }
   members.each do |user, role|
@@ -254,7 +266,8 @@ workspace_data.each_with_index do |data, workspace_index|
       Note.find_or_create_by!(contact: contact, author: author, body: body)
     end
 
-    data[:follow_up_descriptions].each_with_index do |description, follow_up_index|
+    follow_up_count = 4 + member_index % 3
+    data[:follow_up_descriptions].first(follow_up_count).each_with_index do |description, follow_up_index|
       contact = contacts[(member_index + follow_up_index * 2) % contacts.length]
       due_on = Date.current + follow_up_offsets.fetch(follow_up_index)
       follow_up = FollowUp.find_or_create_by!(
