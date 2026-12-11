@@ -1,6 +1,7 @@
 class ContactsController < ApplicationController
   before_action :set_workspace
   before_action :set_contact, only: [:show, :edit, :update, :destroy]
+  before_action :authorize_contact_deletion, only: :destroy
 
   def index
     contacts = @workspace.contacts
@@ -47,6 +48,12 @@ class ContactsController < ApplicationController
 
   def set_contact
     @contact = @workspace.contacts.find(params[:id])
+  end
+
+  def authorize_contact_deletion
+    return if current_user.owner_of?(@workspace)
+
+    redirect_to workspace_contacts_path(@workspace), alert: "Only the workspace owner can delete contacts."
   end
 
   def contact_params

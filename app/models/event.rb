@@ -13,7 +13,7 @@ class Event < ApplicationRecord
 
   scope :upcoming, lambda {
     where(cancelled: false)
-      .where('starts_at >= ?', Time.current)
+      .where("starts_at >= ?", Time.current)
       .order(:starts_at)
   }
 
@@ -30,13 +30,13 @@ class Event < ApplicationRecord
   def ends_at_after_starts_at
     return if starts_at.blank? || ends_at.blank? || ends_at > starts_at
 
-    errors.add(:ends_at, 'must be after the start time')
+    errors.add(:ends_at, "must be after the start time")
   end
 
   def creator_belongs_to_workspace
     return if creator.blank? || workspace.blank?
     return if creator.member_of?(workspace)
 
-    errors.add(:creator, 'must belong to the workspace')
+    errors.add(:creator, "must belong to the workspace")
   end
 end

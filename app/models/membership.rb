@@ -6,6 +6,6 @@ class Membership < ApplicationRecord
   validates :user_id, uniqueness: { scope: :workspace_id }
 
   def owner?
-    role == 'owner'
+    role == "owner"
   end
 end

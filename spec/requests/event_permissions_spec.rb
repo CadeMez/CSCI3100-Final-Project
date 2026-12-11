@@ -47,6 +47,17 @@ RSpec.describe 'Event permissions', type: :request do
     expect(event.invitations).to be_empty
   end
 
+  it 'finds an invitee when the submitted email uses different casing' do
+    sign_out member
+    sign_in creator
+
+    post workspace_event_invitations_path(workspace, event),
+      params: { invitation: { email: member.email.upcase } }
+
+    expect(response).to redirect_to(workspace_event_path(workspace, event))
+    expect(event.invitations.find_by!(user: member).status).to eq("pending")
+  end
+
   it 'does not allow a non-invited member to respond to an invitation' do
     invitee = FactoryBot.create(:user)
     FactoryBot.create(:membership, user: invitee, workspace: workspace, role: 'member')

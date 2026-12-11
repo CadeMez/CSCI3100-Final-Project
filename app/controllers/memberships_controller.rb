@@ -10,9 +10,9 @@ class MembershipsController < ApplicationController
 
   def create
     attributes = membership_params
-    @membership = @workspace.memberships.build(role: attributes[:role].presence || "member")
+    @membership = @workspace.memberships.build(role: "member")
     email = attributes[:email].to_s.strip
-    @membership.user = User.where("LOWER(users.email) = LOWER(?)", email).first if email.present?
+    @membership.user = User.find_by(email: email.downcase) if email.present?
     @membership.errors.add(:user, "could not be found") if email.present? && @membership.user.nil?
     @membership.errors.add(:user, "email is required") if email.blank?
 
@@ -25,6 +25,12 @@ class MembershipsController < ApplicationController
   end
 
   def destroy
+    if @membership.user_id == @workspace.owner_id
+      redirect_to workspace_memberships_path(@workspace),
+        alert: "The workspace owner's membership cannot be removed."
+      return
+    end
+
     @membership.destroy
     redirect_to workspace_memberships_path(@workspace), notice: "Member removed."
   end
@@ -40,6 +46,6 @@ class MembershipsController < ApplicationController
   end
 
   def membership_params
-    params.require(:membership).permit(:email, :role)
+    params.require(:membership).permit(:email)
   end
 end

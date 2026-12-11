@@ -7,7 +7,7 @@ class InvitationsController < ApplicationController
   def create
     @new_invitation = @event.invitations.build
     email = invitation_params[:email].to_s.strip
-    @new_invitation.user = User.where("LOWER(users.email) = LOWER(?)", email).first if email.present?
+    @new_invitation.user = User.find_by(email: email.downcase) if email.present?
 
     if @new_invitation.save
       redirect_to workspace_event_path(@workspace, @event), notice: "Invitation created."

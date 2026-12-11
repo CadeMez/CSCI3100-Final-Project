@@ -11,17 +11,17 @@ class Invitation < ApplicationRecord
     errors.clear
 
     unless user.present? && user == self.user
-      errors.add(:base, 'only the invited user can respond')
+      errors.add(:base, "only the invited user can respond")
       return false
     end
 
     unless %w[accepted declined].include?(status)
-      errors.add(:status, 'must be accepted or declined')
+      errors.add(:status, "must be accepted or declined")
       return false
     end
 
     if event.blank? || event.cancelled?
-      errors.add(:base, 'cannot respond to an invitation for a cancelled event')
+      errors.add(:base, "cannot respond to an invitation for a cancelled event")
       return false
     end
 
@@ -34,12 +34,12 @@ class Invitation < ApplicationRecord
     return if user.blank? || event.blank?
     return if user.member_of?(event.workspace)
 
-    errors.add(:user, 'must belong to the event workspace')
+    errors.add(:user, "must belong to the event workspace")
   end
 
   def event_is_not_cancelled
     return if event.blank? || !event.cancelled?
 
-    errors.add(:event, 'cannot be cancelled')
+    errors.add(:event, "cannot be cancelled")
   end
 end

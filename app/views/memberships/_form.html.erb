@@ -2,7 +2,5 @@
   <%= render "shared/errors", record: @membership %>
   <%= form.label :email, "Member email" %>
   <%= form.email_field :email, required: true %>
-  <%= form.label :role %>
-  <%= form.select :role, [["Member", "member"], ["Owner", "owner"]], selected: @membership.role || "member" %>
   <%= form.submit "Add member" %>
 <% end %>
