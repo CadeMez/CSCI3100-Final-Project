@@ -16,7 +16,7 @@
       <li>
         <%= link_to event.title, workspace_event_path(@workspace, event) %>
         · <%= l(event.starts_at, format: :long) %>
-        <% if event.cancelled? %> · Cancelled<% end %>
+        <% if event.cancelled? %> · <span class="status-badge status-cancelled">Cancelled</span><% end %>
       </li>
     <% end %>
   </ul>

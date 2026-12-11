@@ -13,7 +13,8 @@
 <h1><%= @workspace.name %></h1>
 <p>Owner: <%= @workspace.owner.email %></p>
 
-<section>
+<div class="card-grid workspace-grid">
+<article>
   <h2>Contacts</h2>
   <ul>
     <% @contacts.each do |contact| %>
@@ -21,9 +22,9 @@
     <% end %>
   </ul>
   <%= link_to "Add contact", new_workspace_contact_path(@workspace), role: "button" %>
-</section>
+</article>
 
-<section>
+<article>
   <h2>Events</h2>
   <ul>
     <% @events.each do |event| %>
@@ -31,4 +32,5 @@
     <% end %>
   </ul>
   <%= link_to "Add event", new_workspace_event_path(@workspace), role: "button" %>
-</section>
+</article>
+</div>

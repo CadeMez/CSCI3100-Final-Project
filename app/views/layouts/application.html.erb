@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html data-theme="light">
   <head>
     <title><%= content_for?(:title) ? yield(:title) : "Konnect" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -12,18 +12,16 @@
   </head>
 
   <body>
-    <header class="container">
-      <nav aria-label="Main navigation">
-        <ul>
+    <header class="site-header">
+      <nav class="container top-nav" aria-label="Main navigation">
+        <ul class="nav-brand">
           <li><strong>Konnect</strong></li>
+        </ul>
+        <ul class="nav-actions">
           <% if user_signed_in? %>
             <li><%= link_to "Dashboard", root_path %></li>
             <li><%= link_to "Workspaces", workspaces_path %></li>
-          <% end %>
-        </ul>
-        <ul>
-          <% if user_signed_in? %>
-            <li><%= current_user.email %></li>
+            <li class="nav-user"><%= current_user.email %></li>
             <li><%= button_to "Sign out", destroy_user_session_path, method: :delete %></li>
           <% else %>
             <li><%= link_to "Sign in", new_user_session_path %></li>
@@ -32,14 +30,20 @@
       </nav>
     </header>
 
-    <main class="container">
+    <main class="container page-main <%= user_signed_in? ? "signed-in-main" : "signed-out-main" %>">
       <% flash.each do |type, message| %>
-        <div role="<%= type == "alert" ? "alert" : "status" %>"><%= message %></div>
+        <div class="flash-message flash-<%= type %>" role="<%= type == "alert" ? "alert" : "status" %>"><%= message %></div>
       <% end %>
-      <%= yield %>
+      <% if user_signed_in? %>
+        <div class="page-content"><%= yield %></div>
+      <% else %>
+        <div class="auth-shell">
+          <article class="auth-card"><%= yield %></article>
+        </div>
+      <% end %>
     </main>
 
-    <footer class="container">
+    <footer class="container site-footer">
       <small>Course demonstration for CSCI3100 at CUHK. Not an official CUHK service.</small>
     </footer>
   </body>

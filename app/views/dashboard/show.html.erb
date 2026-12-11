@@ -2,7 +2,8 @@
 
 <h1>Upcoming</h1>
 
-<section>
+<div class="card-grid dashboard-grid">
+<article>
   <h2>Events</h2>
   <% if @upcoming_events.any? %>
     <ul>
@@ -17,9 +18,9 @@
   <% else %>
     <p>No upcoming events.</p>
   <% end %>
-</section>
+</article>
 
-<section>
+<article>
   <h2>Upcoming follow-ups</h2>
   <% if @upcoming_follow_ups.any? %>
     <ul>
@@ -36,10 +37,10 @@
   <% else %>
     <p>No upcoming follow-ups.</p>
   <% end %>
-</section>
+</article>
 
-<section>
-  <h2>Overdue follow-ups</h2>
+<article>
+  <h2><span class="status-badge status-overdue">Overdue</span> follow-ups</h2>
   <% if @overdue_follow_ups.any? %>
     <ul>
       <% @overdue_follow_ups.each do |follow_up| %>
@@ -55,4 +56,5 @@
   <% else %>
     <p>No overdue follow-ups.</p>
   <% end %>
-</section>
+</article>
+</div>

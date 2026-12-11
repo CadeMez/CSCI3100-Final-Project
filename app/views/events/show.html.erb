@@ -2,7 +2,7 @@
 <nav aria-label="Breadcrumb"><%= link_to @workspace.name, workspace_path(@workspace) %> / <%= link_to "Events", workspace_events_path(@workspace) %></nav>
 <h1><%= @event.title %></h1>
 <p><%= l(@event.starts_at, format: :long) %> – <%= l(@event.ends_at, format: :long) %></p>
-<% if @event.cancelled? %><p><strong>Cancelled</strong></p><% end %>
+<% if @event.cancelled? %><p><span class="status-badge status-cancelled"><strong>Cancelled</strong></span></p><% end %>
 
 <% if @event.creator_id == current_user.id %>
   <p>
@@ -19,7 +19,7 @@
   <% if @invitations.any? %>
     <ul>
       <% @invitations.each do |invitation| %>
-        <li><%= invitation.user.email %> · <%= invitation.status %></li>
+        <li><%= invitation.user.email %> · <span class="status-badge status-<%= invitation.status %>"><%= invitation.status %></span></li>
       <% end %>
     </ul>
   <% else %>
