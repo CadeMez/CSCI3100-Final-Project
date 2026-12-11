@@ -17,7 +17,7 @@ Konnect helps student groups organise contacts, private notes, follow-ups, and s
 
 - **Authentication:** Devise sign-in with database authentication, remember-me, and the standard validatable module. Self-registration is disabled.
 - **Workspaces and membership:** Users can see workspaces they belong to. A membership has the `owner` or `member` role, and a user can only have one membership in a given workspace. Only the workspace owner can add or remove members; members are added by email address.
-- **Contacts:** Workspace members can create, edit, view, search, and delete contacts. A contact requires a name. Search matches contact names or email addresses case-insensitively.
+- **Contacts:** Workspace members can create, edit, view, and search contacts; only the workspace owner can delete a contact. A contact requires a name. Search matches contact names or email addresses case-insensitively.
 - **Private notes:** A note requires a body. Its author must belong to the contact's workspace. The contact page and note routes only show or load notes owned by the signed-in user.
 - **Follow-ups:** A follow-up requires a description and due date, and its author must belong to the contact's workspace. Upcoming and overdue follow-ups are available on the dashboard. Follow-up routes only load the signed-in user's records.
 - **Shared events:** Members can create events in a workspace. An event requires a title, start time, and end time; its end must be after its start, and its creator must belong to the workspace. Events can be filtered as upcoming, past, or cancelled. Workspace owners can edit or cancel any event in their workspace; members can edit, cancel, or delete only their own events.
@@ -73,12 +73,36 @@ After starting the server, open `http://localhost:3000`.
 
 All demo accounts use the password `password123`.
 
-| Email | Workspace role |
+| Email | Workspace and role |
 | --- | --- |
-| `owner1@example.com` | Owner, CUHK Chess Club |
-| `member1@example.com` | Member, CUHK Chess Club |
-| `member2@example.com` | Member, CUHK Chess Club |
-| `owner2@example.com` | Owner, Hall Friends |
+| `owner1@example.com` | CUHK Chess Club (owner); CUHK Debate Society (member) |
+| `member1@example.com` | CUHK Chess Club (member); CUHK Exchange Friends (member) |
+| `member2@example.com` | CUHK Chess Club (member) |
+| `owner2@example.com` | Hall Friends (owner) |
+| `hall1@example.com` | Hall Friends (member) |
+| `hall2@example.com` | Hall Friends (member) |
+| `hall3@example.com` | Hall Friends (member) |
+| `rowing.owner@example.com` | CUHK Rowing Club (owner) |
+| `rowing1@example.com` | CUHK Rowing Club (member) |
+| `rowing2@example.com` | CUHK Rowing Club (member) |
+| `rowing3@example.com` | CUHK Rowing Club (member) |
+| `toastmasters.owner@example.com` | Toastmasters CUHK (owner) |
+| `toastmasters1@example.com` | Toastmasters CUHK (member) |
+| `toastmasters2@example.com` | Toastmasters CUHK (member) |
+| `toastmasters3@example.com` | Toastmasters CUHK (member) |
+| `toastmasters4@example.com` | Toastmasters CUHK (member) |
+| `shaw.owner@example.com` | Shaw College Hall Committee (owner) |
+| `shaw1@example.com` | Shaw College Hall Committee (member) |
+| `shaw2@example.com` | Shaw College Hall Committee (member) |
+| `shaw3@example.com` | Shaw College Hall Committee (member) |
+| `debate.owner@example.com` | CUHK Debate Society (owner) |
+| `debate1@example.com` | CUHK Debate Society (member) |
+| `debate2@example.com` | CUHK Debate Society (member) |
+| `debate3@example.com` | CUHK Debate Society (member) |
+| `exchange.owner@example.com` | CUHK Exchange Friends (owner) |
+| `exchange1@example.com` | CUHK Exchange Friends (member) |
+| `exchange2@example.com` | CUHK Exchange Friends (member) |
+| `exchange3@example.com` | CUHK Exchange Friends (member) |
 
 These are fictional demonstration accounts. Do not reuse their password for a real account.
 
@@ -97,7 +121,7 @@ Latest recorded results:
 
 - **RSpec:** 69 examples, all passing
 - **Cucumber:** 10 scenarios, all passing
-- **Combined line coverage:** 89.8% across both suites
+- **Combined line coverage:** 92.0% across both suites
 
 ## Example TDD/BDD iteration: event end time
 
@@ -136,10 +160,8 @@ The model specs were written first; the initial run had 28 failing examples. The
 
 ## CI and deployment
 
-- **CI:** [GitHub Actions run](<PASTE_CI_RUN_URL>)
-- **Deployed app:** [Konnect on Render](<PASTE_RENDER_URL>) — the first load may take about 50 seconds on the free tier.
-
-Replace the URL placeholders above with the relevant run and deployment URLs.
+- **CI:** [GitHub Actions run](https://github.com/CadeMez/CSCI3100-Final-Project/actions/workflows/ci.yml?query=branch%3Amain)
+- **Deployed app:** [Konnect on Render](https://konnect-ypzk.onrender.com) — the first load may take about 50 seconds on the free tier.
 
 ## Reused tools and AI acknowledgement
 
