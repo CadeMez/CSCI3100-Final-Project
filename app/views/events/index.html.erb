@@ -1,0 +1,25 @@
+<% content_for :title, "Events · #{@workspace.name}" %>
+<nav aria-label="Breadcrumb"><%= link_to @workspace.name, workspace_path(@workspace) %></nav>
+<h1>Events</h1>
+
+<%= form_with url: workspace_events_path(@workspace), method: :get do |form| %>
+  <%= form.label :filter, "Show" %>
+  <%= form.select :filter, options_for_select([["Upcoming", "upcoming"], ["Past", "past"], ["Cancelled", "cancelled"]], @filter) %>
+  <%= form.submit "Filter" %>
+<% end %>
+
+<p><%= link_to "Create event", new_workspace_event_path(@workspace), role: "button" %></p>
+
+<% if @events.any? %>
+  <ul>
+    <% @events.each do |event| %>
+      <li>
+        <%= link_to event.title, workspace_event_path(@workspace, event) %>
+        · <%= l(event.starts_at, format: :long) %>
+        <% if event.cancelled? %> · Cancelled<% end %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No <%= @filter %> events.</p>
+<% end %>

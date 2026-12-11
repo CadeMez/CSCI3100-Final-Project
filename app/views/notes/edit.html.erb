@@ -1,0 +1,4 @@
+<% content_for :title, "Edit note · #{@contact.name}" %>
+<h1>Edit note for <%= @contact.name %></h1>
+<%= render "form" %>
+<%= link_to "Back to notes", workspace_contact_notes_path(@workspace, @contact) %>

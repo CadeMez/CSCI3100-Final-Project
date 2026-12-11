@@ -1,0 +1,4 @@
+<% content_for :title, "Edit follow-up · #{@contact.name}" %>
+<h1>Edit follow-up for <%= @contact.name %></h1>
+<%= render "form" %>
+<%= link_to "Back to follow-ups", workspace_contact_follow_ups_path(@workspace, @contact) %>

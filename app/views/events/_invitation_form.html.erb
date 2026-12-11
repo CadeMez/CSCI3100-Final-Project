@@ -1,0 +1,6 @@
+<%= form_with url: workspace_event_invitations_path(@workspace, @event), scope: :invitation do |form| %>
+  <%= render "shared/errors", record: @new_invitation %>
+  <%= form.label :email, "Member email" %>
+  <%= form.email_field :email, required: true %>
+  <%= form.submit "Send invitation" %>
+<% end %>

@@ -1,0 +1,44 @@
+<% content_for :title, "#{@event.title} · #{@workspace.name}" %>
+<nav aria-label="Breadcrumb"><%= link_to @workspace.name, workspace_path(@workspace) %> / <%= link_to "Events", workspace_events_path(@workspace) %></nav>
+<h1><%= @event.title %></h1>
+<p><%= l(@event.starts_at, format: :long) %> – <%= l(@event.ends_at, format: :long) %></p>
+<% if @event.cancelled? %><p><strong>Cancelled</strong></p><% end %>
+
+<% if @event.creator_id == current_user.id %>
+  <p>
+    <%= link_to "Edit event", edit_workspace_event_path(@workspace, @event) %>
+    <% unless @event.cancelled? %>
+      <%= button_to "Cancel event", cancel_workspace_event_path(@workspace, @event), method: :patch %>
+    <% end %>
+    <%= button_to "Delete event", workspace_event_path(@workspace, @event), method: :delete %>
+  </p>
+<% end %>
+
+<section>
+  <h2>Invitees</h2>
+  <% if @invitations.any? %>
+    <ul>
+      <% @invitations.each do |invitation| %>
+        <li><%= invitation.user.email %> · <%= invitation.status %></li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>No invitations yet.</p>
+  <% end %>
+</section>
+
+<% if @event.creator_id == current_user.id && !@event.cancelled? %>
+  <section>
+    <h2>Invite a member</h2>
+    <%= render "invitation_form" %>
+  </section>
+<% end %>
+
+<% if @current_invitation && !@event.cancelled? %>
+  <section>
+    <h2>Your invitation</h2>
+    <%= render "response_form" %>
+  </section>
+<% elsif @current_invitation %>
+  <%= render "shared/errors", record: @current_invitation %>
+<% end %>

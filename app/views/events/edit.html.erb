@@ -1,0 +1,4 @@
+<% content_for :title, "Edit #{@event.title} · #{@workspace.name}" %>
+<h1>Edit event</h1>
+<%= render "form" %>
+<%= link_to "Back to event", workspace_event_path(@workspace, @event) %>

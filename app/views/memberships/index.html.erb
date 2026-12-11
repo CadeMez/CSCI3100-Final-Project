@@ -1,0 +1,21 @@
+<% content_for :title, "Members · #{@workspace.name}" %>
+<nav aria-label="Breadcrumb"><%= link_to @workspace.name, workspace_path(@workspace) %></nav>
+<h1>Members</h1>
+
+<% if @memberships.any? %>
+  <ul>
+    <% @memberships.each do |membership| %>
+      <li>
+        <%= membership.user.email %> · <%= membership.role %>
+        <%= button_to "Remove", workspace_membership_path(@workspace, membership), method: :delete %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No members listed.</p>
+<% end %>
+
+<section>
+  <h2>Add a member</h2>
+  <%= render "form" %>
+</section>

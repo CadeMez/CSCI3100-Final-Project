@@ -1,0 +1,58 @@
+<% content_for :title, "Dashboard · Konnect" %>
+
+<h1>Upcoming</h1>
+
+<section>
+  <h2>Events</h2>
+  <% if @upcoming_events.any? %>
+    <ul>
+      <% @upcoming_events.each do |event| %>
+        <li>
+          <%= link_to event.title, workspace_event_path(event.workspace, event) %>
+          · <%= l(event.starts_at, format: :long) %>
+          · <%= link_to event.workspace.name, workspace_path(event.workspace) %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>No upcoming events.</p>
+  <% end %>
+</section>
+
+<section>
+  <h2>Upcoming follow-ups</h2>
+  <% if @upcoming_follow_ups.any? %>
+    <ul>
+      <% @upcoming_follow_ups.each do |follow_up| %>
+        <li>
+          <%= link_to follow_up.description,
+            workspace_contact_follow_ups_path(follow_up.contact.workspace, follow_up.contact) %>
+          · <%= l(follow_up.due_on, format: :long) %>
+          · <%= link_to follow_up.contact.name,
+            workspace_contact_path(follow_up.contact.workspace, follow_up.contact) %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>No upcoming follow-ups.</p>
+  <% end %>
+</section>
+
+<section>
+  <h2>Overdue follow-ups</h2>
+  <% if @overdue_follow_ups.any? %>
+    <ul>
+      <% @overdue_follow_ups.each do |follow_up| %>
+        <li>
+          <%= link_to follow_up.description,
+            workspace_contact_follow_ups_path(follow_up.contact.workspace, follow_up.contact) %>
+          · <%= l(follow_up.due_on, format: :long) %>
+          · <%= link_to follow_up.contact.name,
+            workspace_contact_path(follow_up.contact.workspace, follow_up.contact) %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>No overdue follow-ups.</p>
+  <% end %>
+</section>

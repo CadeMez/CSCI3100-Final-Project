@@ -1,0 +1,6 @@
+<%= form_with model: [@workspace, @contact, @note] do |form| %>
+  <%= render "shared/errors", record: @note %>
+  <%= form.label :body %>
+  <%= form.text_area :body, required: true %>
+  <%= form.submit %>
+<% end %>

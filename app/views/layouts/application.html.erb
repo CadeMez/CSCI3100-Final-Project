@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for?(:title) ? yield(:title) : "Konnect" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <header class="container">
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><strong>Konnect</strong></li>
+          <% if user_signed_in? %>
+            <li><%= link_to "Dashboard", root_path %></li>
+            <li><%= link_to "Workspaces", workspaces_path %></li>
+          <% end %>
+        </ul>
+        <ul>
+          <% if user_signed_in? %>
+            <li><%= current_user.email %></li>
+            <li><%= button_to "Sign out", destroy_user_session_path, method: :delete %></li>
+          <% else %>
+            <li><%= link_to "Sign in", new_user_session_path %></li>
+          <% end %>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="container">
+      <% flash.each do |type, message| %>
+        <div role="<%= type == "alert" ? "alert" : "status" %>"><%= message %></div>
+      <% end %>
+      <%= yield %>
+    </main>
+
+    <footer class="container">
+      <small>Course demonstration for CSCI3100 at CUHK. Not an official CUHK service.</small>
+    </footer>
+  </body>
+</html>

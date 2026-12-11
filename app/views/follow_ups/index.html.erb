@@ -1,0 +1,18 @@
+<% content_for :title, "Your follow-ups · #{@contact.name}" %>
+<nav aria-label="Breadcrumb"><%= link_to @contact.name, workspace_contact_path(@workspace, @contact) %></nav>
+<h1>Your follow-ups for <%= @contact.name %></h1>
+<%= render "form" %>
+
+<% if @follow_ups.any? %>
+  <ul>
+    <% @follow_ups.each do |follow_up| %>
+      <li>
+        <%= follow_up.description %> · due <%= l(follow_up.due_on, format: :long) %>
+        · <%= link_to "Edit", edit_workspace_contact_follow_up_path(@workspace, @contact, follow_up) %>
+        <%= button_to "Delete", workspace_contact_follow_up_path(@workspace, @contact, follow_up), method: :delete %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>You have no follow-ups for this contact.</p>
+<% end %>

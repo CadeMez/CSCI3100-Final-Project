@@ -1,0 +1,27 @@
+<% content_for :title, "Contacts · #{@workspace.name}" %>
+
+<nav aria-label="Breadcrumb">
+  <%= link_to @workspace.name, workspace_path(@workspace) %>
+</nav>
+<h1>Contacts</h1>
+
+<%= form_with url: workspace_contacts_path(@workspace), method: :get do |form| %>
+  <%= form.label :q, "Search contacts" %>
+  <%= form.search_field :q, value: params[:q] %>
+  <%= form.submit "Search" %>
+<% end %>
+
+<p><%= link_to "Add contact", new_workspace_contact_path(@workspace), role: "button" %></p>
+
+<% if @contacts.any? %>
+  <ul>
+    <% @contacts.each do |contact| %>
+      <li>
+        <%= link_to contact.name, workspace_contact_path(@workspace, contact) %>
+        <% if contact.email.present? %> · <%= mail_to contact.email %><% end %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No contacts found.</p>
+<% end %>

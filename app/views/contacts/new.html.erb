@@ -1,0 +1,4 @@
+<% content_for :title, "Add contact · #{@workspace.name}" %>
+<h1>Add contact</h1>
+<%= render "form" %>
+<%= link_to "Back to contacts", workspace_contacts_path(@workspace) %>

@@ -1,0 +1,17 @@
+<% content_for :title, "Your notes · #{@contact.name}" %>
+<nav aria-label="Breadcrumb"><%= link_to @contact.name, workspace_contact_path(@workspace, @contact) %></nav>
+<h1>Your notes for <%= @contact.name %></h1>
+<%= render "form" %>
+
+<% if @notes.any? %>
+  <ul>
+    <% @notes.each do |note| %>
+      <li>
+        <%= note.body %> · <%= link_to "Edit", edit_workspace_contact_note_path(@workspace, @contact, note) %>
+        <%= button_to "Delete", workspace_contact_note_path(@workspace, @contact, note), method: :delete %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>You have no notes for this contact.</p>
+<% end %>

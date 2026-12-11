@@ -1,0 +1,8 @@
+<%= form_with model: [@workspace, @contact] do |form| %>
+  <%= render "shared/errors", record: @contact %>
+  <%= form.label :name %>
+  <%= form.text_field :name, required: true %>
+  <%= form.label :email %>
+  <%= form.email_field :email %>
+  <%= form.submit %>
+<% end %>

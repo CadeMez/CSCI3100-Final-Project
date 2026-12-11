@@ -1,0 +1,42 @@
+<% content_for :title, "#{@contact.name} · #{@workspace.name}" %>
+
+<nav aria-label="Breadcrumb">
+  <%= link_to @workspace.name, workspace_path(@workspace) %> /
+  <%= link_to "Contacts", workspace_contacts_path(@workspace) %>
+</nav>
+<h1><%= @contact.name %></h1>
+<% if @contact.email.present? %><p><%= mail_to @contact.email %></p><% end %>
+<p>
+  <%= link_to "Edit contact", edit_workspace_contact_path(@workspace, @contact) %> ·
+  <%= link_to "Notes", workspace_contact_notes_path(@workspace, @contact) %> ·
+  <%= link_to "Follow-ups", workspace_contact_follow_ups_path(@workspace, @contact) %>
+</p>
+
+<section>
+  <h2>Your notes</h2>
+  <% if @notes.any? %>
+    <ul>
+      <% @notes.each do |note| %>
+        <li><%= note.body %> · <%= link_to "Edit", edit_workspace_contact_note_path(@workspace, @contact, note) %></li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>You have no notes for this contact.</p>
+  <% end %>
+</section>
+
+<section>
+  <h2>Your follow-ups</h2>
+  <% if @follow_ups.any? %>
+    <ul>
+      <% @follow_ups.each do |follow_up| %>
+        <li>
+          <%= follow_up.description %> · due <%= l(follow_up.due_on, format: :long) %>
+          · <%= link_to "Edit", edit_workspace_contact_follow_up_path(@workspace, @contact, follow_up) %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>You have no follow-ups for this contact.</p>
+  <% end %>
+</section>

@@ -1,0 +1,7 @@
+<%= form_with url: respond_workspace_event_invitation_path(@workspace, @event, @current_invitation),
+  scope: :invitation, method: :patch do |form| %>
+  <%= render "shared/errors", record: @current_invitation %>
+  <%= form.label :status, "Response" %>
+  <%= form.select :status, [["Accept", "accepted"], ["Decline", "declined"]] %>
+  <%= form.submit "Save response" %>
+<% end %>
