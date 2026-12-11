@@ -1,93 +1,346 @@
-users = %w[
-  owner1@example.com
-  member1@example.com
-  member2@example.com
-  owner2@example.com
-].index_with do |email|
-  User.find_or_create_by!(email: email) do |user|
-    user.password = "password123"
+password = "password123"
+
+workspace_data = [
+  {
+    name: "CUHK Chess Club",
+    owner_email: "owner1@example.com",
+    member_emails: %w[member1@example.com member2@example.com],
+    contacts: [
+      ["Alice Chen", "Tournament organizer; prefers weekend practice."],
+      ["Ben Wong", "Keeps a collection of vintage chess clocks."],
+      ["Mei Lin", "First-year student; interested in beginner lessons."],
+      ["Daniel Wu", "Enjoys rapid games after afternoon lectures."],
+      ["Chloe Lau", "Can help welcome new players at club night."],
+      ["Ethan Ho", "Practicing openings for the inter-college league."],
+      ["Iris Chan", "Prefers email for tournament schedules."],
+      ["Leo Tsang", "Interested in helping set up the next event."]
+    ],
+    follow_up_descriptions: [
+      "Share the practice schedule",
+      "Confirm tournament pairings",
+      "Ask about the chess clock",
+      "Return the borrowed chess set"
+    ],
+    events: [
+      ["Chess practice", :upcoming, 3, 17, 0],
+      ["Tournament strategy night", :upcoming, 10, 18, 1],
+      ["Past chess meetup", :past, -4, 17, 2],
+      ["Cancelled club social", :cancelled, 7, 18, 0]
+    ]
+  },
+  {
+    name: "Hall Friends",
+    owner_email: "owner2@example.com",
+    member_emails: %w[hall1@example.com hall2@example.com hall3@example.com],
+    contacts: [
+      ["Hall Friend", "Hall floor representative; likes board games."],
+      ["Grace Leung", "Helps coordinate shared kitchen clean-ups."],
+      ["Jason Yip", "Usually available for evening study sessions."],
+      ["Tina Fong", "Collects suggestions for low-cost hall activities."],
+      ["Marcus Ho", "Can help reserve the common room."],
+      ["Nora Cheng", "Prefers vegetarian options at group dinners."],
+      ["Oscar Lam", "Interested in joining the hall football team."],
+      ["Renee Wong", "Keeps track of upcoming floor events."]
+    ],
+    follow_up_descriptions: [
+      "Book Sai Kung BBQ pit",
+      "Ask about hall formal dinner tickets",
+      "Confirm the common room reservation",
+      "Share the floor meeting notes"
+    ],
+    events: [
+      ["Hall Friends BBQ", :upcoming, 3, 17, 0],
+      ["High Table Dinner", :upcoming, 11, 18, 1],
+      ["Past hall movie night", :past, -5, 19, 2],
+      ["Cancelled board game evening", :cancelled, 6, 18, 0]
+    ]
+  },
+  {
+    name: "CUHK Rowing Club",
+    owner_email: "rowing.owner@example.com",
+    member_emails: %w[rowing1@example.com rowing2@example.com rowing3@example.com],
+    contacts: [
+      ["Rowan Pike", "Coxswain; prefers WhatsApp for early starts."],
+      ["Ellis Ford", "Novice rower; borrows spare gloves."],
+      ["Tessa Shore", "Keeps the fictional boat-maintenance checklist."],
+      ["Milo Creek", "Available for weekend water-safety practice."],
+      ["Nia Brooks", "Prefers training plans sent the night before."],
+      ["Evan Stone", "Can help carry equipment to the boathouse."],
+      ["Pippa Reed", "Interested in the next inter-college regatta."],
+      ["Luca Banks", "Usually rows in the morning crew."]
+    ],
+    follow_up_descriptions: [
+      "Return borrowed oar gloves",
+      "Check the launch roster",
+      "Confirm regatta seat assignments",
+      "Ask about boat maintenance weekend"
+    ],
+    events: [
+      ["Morning erg session", :upcoming, 3, 6, 0],
+      ["Regatta prep briefing", :upcoming, 10, 7, 1],
+      ["Past boathouse clean-up", :past, -4, 9, 2],
+      ["Cancelled lakeside social", :cancelled, 7, 16, 0]
+    ]
+  },
+  {
+    name: "Toastmasters CUHK",
+    owner_email: "toastmasters.owner@example.com",
+    member_emails: %w[toastmasters1@example.com toastmasters2@example.com toastmasters3@example.com toastmasters4@example.com],
+    contacts: [
+      ["Mara Bell", "Speech coach; gives concise, encouraging feedback."],
+      ["Theo Finch", "Enjoys spontaneous Table Topics rounds."],
+      ["Lina Park", "Prefers to rehearse opening remarks in advance."],
+      ["Hugo Wells", "Can bring a timer to the next meeting."],
+      ["Anya Cole", "Interested in joining the evaluation team."],
+      ["Felix Ward", "Usually free after evening tutorials."],
+      ["Remy Hart", "Collects ideas for short practice speeches."],
+      ["Sora Miles", "Can help welcome first-time speakers."]
+    ],
+    follow_up_descriptions: [
+      "Send Toastmasters speech feedback",
+      "Share Table Topics prompts",
+      "Prepare the next meeting agenda",
+      "Check the projector booking"
+    ],
+    events: [
+      ["Table Topics night", :upcoming, 4, 18, 0],
+      ["Speechcraft showcase", :upcoming, 12, 19, 1],
+      ["Past club meeting", :past, -5, 18, 2],
+      ["Cancelled guest speaker evening", :cancelled, 8, 18, 0]
+    ]
+  },
+  {
+    name: "Shaw College Hall Committee",
+    owner_email: "shaw.owner@example.com",
+    member_emails: %w[shaw1@example.com shaw2@example.com shaw3@example.com],
+    contacts: [
+      ["Ivy Lau", "Helps coordinate hall dining-room reservations."],
+      ["Owen Yip", "Can collect ticket counts for formal dinner."],
+      ["Chloe Mak", "Interested in planning low-waste events."],
+      ["Jasper Fong", "Usually available to set up the common room."],
+      ["Ruby Chan", "Keeps a list of student activity suggestions."],
+      ["Ethan Lam", "Can help with the hall notice board."],
+      ["Mia Ho", "Prefers vegetarian options at committee meals."],
+      ["Nolan Kwok", "Interested in organizing a college sports day."]
+    ],
+    follow_up_descriptions: [
+      "Book Sai Kung BBQ pit",
+      "Ask about hall formal dinner tickets",
+      "Confirm the common room setup",
+      "Review the committee notice board"
+    ],
+    events: [
+      ["High Table Dinner", :upcoming, 5, 18, 0],
+      ["Hall committee planning night", :upcoming, 12, 19, 1],
+      ["Past orientation briefing", :past, -6, 17, 2],
+      ["Cancelled common room movie", :cancelled, 8, 19, 0]
+    ]
+  },
+  {
+    name: "CUHK Debate Society",
+    owner_email: "debate.owner@example.com",
+    member_emails: %w[debate1@example.com debate2@example.com debate3@example.com owner1@example.com],
+    contacts: [
+      ["Ada Leung", "Speaker coach; likes clear case outlines."],
+      ["Felix Cheng", "Interested in cross-examination practice."],
+      ["Mira Ng", "Can help judge novice rounds."],
+      ["Jason Lau", "Prefers motions shared a few days early."],
+      ["Nina Wong", "Collects notes from inter-college debates."],
+      ["Oliver Mak", "Usually available for evening practice."],
+      ["Zoe Chan", "Interested in adjudication workshops."],
+      ["Leo Kwan", "Can help time speeches at the next round."]
+    ],
+    follow_up_descriptions: [
+      "Send mock debate feedback",
+      "Share the motion brief",
+      "Confirm judge availability",
+      "Book the debate practice room"
+    ],
+    events: [
+      ["Mock debate vs Chung Chi", :upcoming, 4, 18, 0],
+      ["Adjudication workshop", :upcoming, 11, 17, 1],
+      ["Past motion review", :past, -5, 18, 2],
+      ["Cancelled inter-college debate", :cancelled, 9, 18, 0]
+    ]
+  },
+  {
+    name: "CUHK Exchange Friends",
+    owner_email: "exchange.owner@example.com",
+    member_emails: %w[exchange1@example.com exchange2@example.com exchange3@example.com member1@example.com],
+    contacts: [
+      ["Sophie Martin", "Exchange from Toronto; vegetarian."],
+      ["Noah Patel", "Exchange from Melbourne; enjoys campus hikes."],
+      ["Emma Brooks", "Exchange from Bristol; prefers cycling around campus."],
+      ["Daniel Kim", "Exchange from Seoul; interested in local food tours."],
+      ["Ava Chen", "Exchange from Vancouver; can help with orientation."],
+      ["Liam Wright", "Exchange from Edinburgh; enjoys board game nights."],
+      ["Maya Ali", "Exchange from Wellington; prefers small group outings."],
+      ["Lucas Green", "Exchange from Dublin; interested in photography walks."]
+    ],
+    follow_up_descriptions: [
+      "Ask about the campus welcome walk",
+      "Share the exchange student guide",
+      "Confirm potluck dietary needs",
+      "Check the Lamma Island hike plans"
+    ],
+    events: [
+      ["Lamma Island hike", :upcoming, 5, 9, 0],
+      ["Exchange welcome potluck", :upcoming, 12, 18, 1],
+      ["Past campus tour", :past, -4, 10, 2],
+      ["Cancelled museum visit", :cancelled, 8, 14, 0]
+    ]
+  }
+]
+
+account_emails = [
+  "owner1@example.com",
+  "member1@example.com",
+  "member2@example.com",
+  "owner2@example.com"
+] + workspace_data.flat_map { |data| [data[:owner_email], *data[:member_emails]] }
+
+users = account_emails.uniq.to_h do |email|
+  user = User.find_or_create_by!(email: email) do |new_user|
+    new_user.password = password
   end
-end
-users.each_value do |user|
-  user.update!(password: "password123") unless user.valid_password?("password123")
-end
-
-chess_workspace = Workspace.find_or_create_by!(name: "CUHK Chess Club") do |workspace|
-  workspace.owner = users.fetch("owner1@example.com")
-end
-hall_workspace = Workspace.find_or_create_by!(name: "Hall Friends") do |workspace|
-  workspace.owner = users.fetch("owner2@example.com")
+  user.update!(password: password) unless user.valid_password?(password)
+  [email, user]
 end
 
-[
-  [chess_workspace, users.fetch("owner1@example.com"), "owner"],
-  [chess_workspace, users.fetch("member1@example.com"), "member"],
-  [chess_workspace, users.fetch("member2@example.com"), "member"],
-  [hall_workspace, users.fetch("owner2@example.com"), "owner"]
-].each do |workspace, user, role|
-  Membership.find_or_create_by!(workspace: workspace, user: user) do |membership|
-    membership.role = role
-  end
-end
-
-contacts = {
-  "Alice Chen" => Contact.find_or_create_by!(workspace: chess_workspace, name: "Alice Chen") do |contact|
-    contact.email = "alice.chen@example.test"
-  end,
-  "Ben Wong" => Contact.find_or_create_by!(workspace: chess_workspace, name: "Ben Wong") do |contact|
-    contact.email = "ben.wong@example.test"
-  end,
-  "Hall Friend" => Contact.find_or_create_by!(workspace: hall_workspace, name: "Hall Friend") do |contact|
-    contact.email = "hall.friend@example.test"
-  end
-}
-
-[
-  [contacts.fetch("Alice Chen"), users.fetch("owner1@example.com"), "Discussed the club's fictional tournament plans."],
-  [contacts.fetch("Alice Chen"), users.fetch("member1@example.com"), "Prefers weekend practice sessions."],
-  [contacts.fetch("Ben Wong"), users.fetch("member2@example.com"), "Interested in borrowing a chess clock."]
-].each do |contact, author, body|
-  Note.find_or_create_by!(contact: contact, author: author, body: body)
-end
-
-[
-  [contacts.fetch("Alice Chen"), users.fetch("member1@example.com"), "Share the practice schedule", 3.days.from_now.to_date],
-  [contacts.fetch("Ben Wong"), users.fetch("member2@example.com"), "Ask about the tournament", 7.days.from_now.to_date],
-  [contacts.fetch("Alice Chen"), users.fetch("owner1@example.com"), "Follow up on the old form", 1.day.ago.to_date]
-].each do |contact, author, description, due_on|
-  follow_up = FollowUp.find_or_create_by!(
-    contact: contact,
-    author: author,
-    description: description
-  ) do |new_follow_up|
-    new_follow_up.due_on = due_on
-  end
-  follow_up.update!(due_on: due_on) unless follow_up.due_on == due_on
-end
-
+note_bodies = [
+  "Met at orientation; studying computer science and interested in the next group outing.",
+  "Owes me $50 for ferry tickets; follow up before the weekend.",
+  "Prefers afternoon meetups and asked for the schedule in advance.",
+  "Offered to help organize the next event."
+]
+follow_up_offsets = [3, 11, -2, -8]
+invitation_statuses = %w[pending accepted declined]
 now = Time.current
-events = {}
-[
-  ["Chess practice", users.fetch("owner1@example.com"), now + 3.days, false],
-  ["Past chess meetup", users.fetch("member1@example.com"), now - 3.days, false],
-  ["Cancelled club social", users.fetch("owner1@example.com"), now + 5.days, true]
-].each do |title, creator, starts_at, cancelled|
-  ends_at = starts_at + 2.hours
-  event = Event.find_or_create_by!(workspace: chess_workspace, title: title) do |new_event|
-    new_event.creator = creator
-    new_event.starts_at = starts_at
-    new_event.ends_at = ends_at
-    new_event.cancelled = cancelled
+
+workspace_data.each_with_index do |data, workspace_index|
+  owner = users.fetch(data[:owner_email])
+  workspace = Workspace.find_or_create_by!(name: data[:name]) do |new_workspace|
+    new_workspace.owner = owner
   end
-  event.update!(creator: creator, starts_at: starts_at, ends_at: ends_at, cancelled: cancelled)
-  events[title] = event
+  workspace.update!(owner: owner) unless workspace.owner_id == owner.id
+
+  members = [[owner, "owner"]] + data[:member_emails].map { |email| [users.fetch(email), "member"] }
+  members.each do |user, role|
+    membership = Membership.find_or_create_by!(workspace: workspace, user: user) do |new_membership|
+      new_membership.role = role
+    end
+    membership.update!(role: role) unless membership.role == role
+  end
+
+  workspace_slug = data[:name].downcase.gsub(/[^a-z0-9]+/, ".").gsub(/\A\.|\.\z/, "")
+  contacts = data[:contacts].each_with_index.map do |(name, details), contact_index|
+    email_name = name.downcase.gsub(/[^a-z0-9]+/, ".").gsub(/\A\.|\.\z/, "")
+    email = "#{email_name}.#{workspace_slug}@example.com"
+    phone = format("+1-202-555-%04d", 100 + workspace_index * 8 + contact_index)
+
+    contact = Contact.find_or_create_by!(workspace: workspace, name: name) do |new_contact|
+      new_contact.email = email
+      new_contact.phone = phone
+      new_contact.details = details
+    end
+    contact.update!(email: email, phone: phone, details: details)
+    contact
+  end
+
+  members.each_with_index do |(author, _role), member_index|
+    2.times do |note_index|
+      body = note_bodies[(member_index + note_index) % note_bodies.length]
+      contact = contacts[(member_index * 2 + note_index) % contacts.length]
+      Note.find_or_create_by!(contact: contact, author: author, body: body)
+    end
+
+    data[:follow_up_descriptions].each_with_index do |description, follow_up_index|
+      contact = contacts[(member_index + follow_up_index * 2) % contacts.length]
+      due_on = Date.current + follow_up_offsets.fetch(follow_up_index)
+      follow_up = FollowUp.find_or_create_by!(
+        contact: contact,
+        author: author,
+        description: description
+      ) do |new_follow_up|
+        new_follow_up.due_on = due_on
+      end
+      follow_up.update!(due_on: due_on) unless follow_up.due_on == due_on
+    end
+  end
+
+  events = data[:events].map do |title, timing, day_offset, hour, creator_index|
+    creator = members.fetch(creator_index).first
+    starts_at = (now + day_offset.days).change(hour: hour, min: 0, sec: 0)
+    ends_at = starts_at + 90.minutes
+    cancelled = timing == :cancelled
+
+    event = Event.find_or_create_by!(workspace: workspace, title: title) do |new_event|
+      new_event.creator = creator
+      new_event.starts_at = starts_at
+      new_event.ends_at = ends_at
+      new_event.cancelled = cancelled
+    end
+    event.update!(
+      creator: creator,
+      starts_at: starts_at,
+      ends_at: ends_at,
+      cancelled: cancelled
+    )
+    [event, timing]
+  end
+
+  upcoming_index = 0
+  events.each do |event, timing|
+    next unless timing == :upcoming
+
+    invitees = members.map(&:first).reject { |user| user.id == event.creator_id }
+    invitees.each_with_index do |user, invitee_index|
+      status = invitation_statuses[(upcoming_index + invitee_index) % invitation_statuses.length]
+      invitation = Invitation.find_or_create_by!(event: event, user: user)
+      invitation.update!(status: status) unless invitation.status == status
+    end
+    upcoming_index += 1
+  end
 end
 
-[
-  [events.fetch("Chess practice"), users.fetch("member1@example.com"), "accepted"],
-  [events.fetch("Chess practice"), users.fetch("member2@example.com"), "pending"],
-  [events.fetch("Past chess meetup"), users.fetch("member2@example.com"), "accepted"]
-].each do |event, user, status|
-  invitation = Invitation.find_or_create_by!(event: event, user: user)
-  invitation.update!(status: status) unless invitation.status == status
-end
+puts "Seed summary:"
+puts "  Users: #{User.count}"
+puts "  Workspaces: #{Workspace.count}"
+puts "  Memberships: #{Membership.count}"
+puts "  Contacts: #{Contact.count}"
+puts "  Notes: #{Note.count}"
+puts "  Follow-ups: #{FollowUp.count}"
+puts "  Events: #{Event.count}"
+puts "  Invitations: #{Invitation.count}"
+
+# Demo accounts (password for all: password123)
+# | Email | Workspace and role |
+# | --- | --- |
+# | owner1@example.com | CUHK Chess Club (owner); CUHK Debate Society (member) |
+# | member1@example.com | CUHK Chess Club (member); CUHK Exchange Friends (member) |
+# | member2@example.com | CUHK Chess Club (member) |
+# | owner2@example.com | Hall Friends (owner) |
+# | hall1@example.com | Hall Friends (member) |
+# | hall2@example.com | Hall Friends (member) |
+# | hall3@example.com | Hall Friends (member) |
+# | rowing.owner@example.com | CUHK Rowing Club (owner) |
+# | rowing1@example.com | CUHK Rowing Club (member) |
+# | rowing2@example.com | CUHK Rowing Club (member) |
+# | rowing3@example.com | CUHK Rowing Club (member) |
+# | toastmasters.owner@example.com | Toastmasters CUHK (owner) |
+# | toastmasters1@example.com | Toastmasters CUHK (member) |
+# | toastmasters2@example.com | Toastmasters CUHK (member) |
+# | toastmasters3@example.com | Toastmasters CUHK (member) |
+# | toastmasters4@example.com | Toastmasters CUHK (member) |
+# | shaw.owner@example.com | Shaw College Hall Committee (owner) |
+# | shaw1@example.com | Shaw College Hall Committee (member) |
+# | shaw2@example.com | Shaw College Hall Committee (member) |
+# | shaw3@example.com | Shaw College Hall Committee (member) |
+# | debate.owner@example.com | CUHK Debate Society (owner) |
+# | debate1@example.com | CUHK Debate Society (member) |
+# | debate2@example.com | CUHK Debate Society (member) |
+# | debate3@example.com | CUHK Debate Society (member) |
+# | exchange.owner@example.com | CUHK Exchange Friends (owner) |
+# | exchange1@example.com | CUHK Exchange Friends (member) |
+# | exchange2@example.com | CUHK Exchange Friends (member) |
+# | exchange3@example.com | CUHK Exchange Friends (member) |

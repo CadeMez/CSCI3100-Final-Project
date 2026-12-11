@@ -57,6 +57,6 @@ class ContactsController < ApplicationController
   end
 
   def contact_params
-    params.require(:contact).permit(:name, :email)
+    params.require(:contact).permit(:name, :email, :phone, :details)
   end
 end

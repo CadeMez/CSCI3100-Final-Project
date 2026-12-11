@@ -6,6 +6,8 @@
 </nav>
 <h1><%= @contact.name %></h1>
 <% if @contact.email.present? %><p><%= mail_to @contact.email %></p><% end %>
+<% if @contact.phone.present? %><p><%= @contact.phone %></p><% end %>
+<% if @contact.details.present? %><p><%= @contact.details %></p><% end %>
 <p>
   <%= link_to "Edit contact", edit_workspace_contact_path(@workspace, @contact) %> ·
   <%= link_to "Notes", workspace_contact_notes_path(@workspace, @contact) %> ·
