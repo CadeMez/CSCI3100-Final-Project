@@ -20,7 +20,7 @@ Konnect helps student groups organise contacts, private notes, follow-ups, and s
 - **Contacts:** Workspace members can create, edit, view, search, and delete contacts. A contact requires a name. Search matches contact names or email addresses case-insensitively.
 - **Private notes:** A note requires a body. Its author must belong to the contact's workspace. The contact page and note routes only show or load notes owned by the signed-in user.
 - **Follow-ups:** A follow-up requires a description and due date, and its author must belong to the contact's workspace. Upcoming and overdue follow-ups are available on the dashboard. Follow-up routes only load the signed-in user's records.
-- **Shared events:** Members can create events in a workspace. An event requires a title, start time, and end time; its end must be after its start, and its creator must belong to the workspace. Events can be filtered as upcoming, past, or cancelled. Only the creator can edit, delete, or cancel an event.
+- **Shared events:** Members can create events in a workspace. An event requires a title, start time, and end time; its end must be after its start, and its creator must belong to the workspace. Events can be filtered as upcoming, past, or cancelled. Workspace owners can edit or cancel any event in their workspace; members can edit, cancel, or delete only their own events.
 - **Invitations:** An event creator can invite a workspace member by email. A user may only be invited to an event once. Invitation statuses are `pending`, `accepted`, and `declined`; only the invited user can respond, and a cancelled event cannot receive a response.
 - **Dashboard:** Shows upcoming events created by the current user or invited to them (unless declined), plus that user's upcoming and overdue follow-ups.
 - **Authorization:** Requests require sign-in. Workspace access is scoped to the current user's memberships; non-members receive a not-found response. Server-side checks enforce permissions regardless of what the UI displays.
@@ -95,9 +95,9 @@ The test suites use SimpleCov. The combined report is written to `coverage/index
 
 Latest recorded results:
 
-- **RSpec:** 59 examples, all passing
-- **Cucumber:** 9 scenarios, all passing
-- **Combined line coverage:** 83.9% across both suites
+- **RSpec:** 69 examples, all passing
+- **Cucumber:** 10 scenarios, all passing
+- **Combined line coverage:** 89.8% across both suites
 
 ## Example TDD/BDD iteration: event end time
 
